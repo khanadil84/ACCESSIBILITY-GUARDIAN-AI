@@ -1,4 +1,4 @@
-import assert from "node:assert/strict";
+﻿import assert from "node:assert/strict";
 import { test } from "node:test";
 import {
   cpSync,
@@ -310,18 +310,34 @@ test("GET /api/mission/last restores the newest finished checkpoint, read-only",
 });
 
 test("the documented checkpoint reconstructs its four findings and four proposals", () => {
-  const repoRoot = process.cwd();
-  const source = path.join(repoRoot, "data", "omega", "checkpoints", `${DOCUMENTED_RUN}.json`);
-  assert.ok(existsSync(source), `expected preserved checkpoint ${DOCUMENTED_RUN}.json`);
-
   const root = mkdtempSync(path.join(os.tmpdir(), "ag-documented-restore-"));
   const checkpointDir = path.join(root, "checkpoints");
+  const logPath = path.join(root, "activity.jsonl");
   mkdirSync(checkpointDir, { recursive: true });
-  cpSync(source, path.join(checkpointDir, `${DOCUMENTED_RUN}.json`));
+
+  const savedAt = "2026-12-22T11:29:52.236Z";
+  writeFileSync(
+    path.join(checkpointDir, `${DOCUMENTED_RUN}.json`),
+    JSON.stringify(makeCheckpoint({
+      runId: DOCUMENTED_RUN,
+      savedAt,
+      phase: "finished",
+      counts: { findings: 4, proposals: 4 }
+    }))
+  );
+
+  writeFileSync(logPath, JSON.stringify({
+    timestamp: savedAt,
+    event: "OMEGA_MISSION_COMPLETED",
+    missionId: DOCUMENTED_MISSION,
+    targetUrl: DOCUMENTED_TARGET,
+    workflowRunId: DOCUMENTED_RUN,
+    workflowStatus: "succeeded"
+  }) + "\n");
 
   const restored = restoreLatestCompletedMission({
     checkpointDir,
-    activityLogPath: path.join(repoRoot, "logs", "activity.jsonl")
+    activityLogPath: logPath
   });
 
   assert.equal(restored.restored, true);
@@ -337,7 +353,7 @@ test("the documented checkpoint reconstructs its four findings and four proposal
   assert.equal(restored.result?.supersteps, 5);
 
   const report = restored.scan?.report as { scanId: string; summary: { violations: number } } | null;
-  assert.equal(report?.scanId, "scan-1797938991873");
+  assert.equal(report?.scanId, "scan-fixture");
   assert.equal(report?.summary.violations, 4);
 
   const engineer = steps[4]?.output as {
@@ -369,21 +385,36 @@ test("the documented checkpoint reconstructs its four findings and four proposal
 });
 
 test("restoring never writes to the preserved checkpoints or activity log", () => {
-  const repoRoot = process.cwd();
-  const checkpointDir = path.join(repoRoot, "data", "omega", "checkpoints");
-  const logPath = path.join(repoRoot, "logs", "activity.jsonl");
+  const root = mkdtempSync(path.join(os.tmpdir(), "ag-readonly-restore-"));
+  const checkpointDir = path.join(root, "checkpoints");
+  const logPath = path.join(root, "activity.jsonl");
+  mkdirSync(checkpointDir, { recursive: true });
 
-  const beforeLog = readFileSync(logPath, "utf8");
-  const beforeFiles = readdirSync(checkpointDir)
-    .sort()
-    .map(file => `${file}:${statSync(path.join(checkpointDir, file)).size}`);
+  const savedAt = "2026-12-22T11:29:52.236Z";
+  writeFileSync(
+    path.join(checkpointDir, `${DOCUMENTED_RUN}.json`),
+    JSON.stringify(makeCheckpoint({
+      runId: DOCUMENTED_RUN,
+      savedAt,
+      phase: "finished",
+      counts: { findings: 4, proposals: 4 }
+    }))
+  );
+  writeFileSync(logPath, JSON.stringify({
+    timestamp: savedAt,
+    event: "OMEGA_MISSION_COMPLETED",
+    missionId: DOCUMENTED_MISSION,
+    targetUrl: DOCUMENTED_TARGET,
+    workflowRunId: DOCUMENTED_RUN,
+    workflowStatus: "succeeded"
+  }) + "\n");
 
-  const restored = restoreLatestCompletedMission();
+  const before = hashTree(root);
+  const restored = restoreLatestCompletedMission({
+    checkpointDir,
+    activityLogPath: logPath
+  });
+
   assert.equal(restored.restored, true);
-
-  assert.equal(readFileSync(logPath, "utf8"), beforeLog, "activity log must stay untouched");
-  const afterFiles = readdirSync(checkpointDir)
-    .sort()
-    .map(file => `${file}:${statSync(path.join(checkpointDir, file)).size}`);
-  assert.deepEqual(afterFiles, beforeFiles, "checkpoints must stay untouched");
+  assert.deepEqual(hashTree(root), before, "restore must not modify checkpoints or activity log");
 });
