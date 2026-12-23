@@ -66,7 +66,7 @@ function normalizeRuleIds(value: unknown, field: string): string[] {
       !value.every(id => typeof id === "string" && id.trim().length > 0)) {
     throw new InvalidVerificationBaselineError(`${field} must be an array of non-empty rule IDs.`);
   }
-  return [...new Set(value as string[])].sort();
+  return [...new Set(value as string[])].sort((a, b) => a.localeCompare(b));
 }
 
 export function compareViolationRuleIds(before: unknown, after: unknown) {
@@ -131,3 +131,4 @@ export async function verifyAccessibilityRepair(
       : "Baseline Axe rule IDs remain or new rule IDs were introduced."
   };
 }
+

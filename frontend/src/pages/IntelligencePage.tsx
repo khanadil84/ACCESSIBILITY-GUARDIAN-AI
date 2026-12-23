@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+﻿import { useMemo, useState } from "react";
 import { Button, Chip, Disclosure, EmptyState, Field, JsonBlock, Meter, MetricTile, Notice, PageHeader, Panel, TextInput, cx } from "../components/ui";
 import { Icon } from "../components/Icons";
 import { useSession } from "../session/SessionContext";
@@ -59,7 +59,7 @@ export function IntelligencePage() {
   const wcagTags = useMemo(() => {
     const set = new Set<string>();
     for (const violation of violations) for (const tag of violation.tags) if (tag.startsWith("wcag")) set.add(tag);
-    return [...set].sort();
+    return [...set].sort((a, b) => a.localeCompare(b));
   }, [violations]);
 
   if (!report) {
@@ -102,7 +102,7 @@ export function IntelligencePage() {
           {total === 0 ? (
             <Notice tone="good" role="status">
               This automated scan returned zero violations for the WCAG tags requested. That is a scan result, not a
-              statement of conformance — manual and assistive-technology testing is still required.
+              statement of conformance â€” manual and assistive-technology testing is still required.
             </Notice>
           ) : (
             <div className="meter-list">
@@ -122,7 +122,7 @@ export function IntelligencePage() {
         <Panel eyebrow="Scan provenance" title="Run metadata" description="Persisted by the backend as evidence for verification baselines.">
           <dl className="key-values">
             <div><dt>Target</dt><dd className="mono">{report.targetUrl}</dd></div>
-            <div><dt>Page title</dt><dd>{report.pageTitle || "—"}</dd></div>
+            <div><dt>Page title</dt><dd>{report.pageTitle || "â€”"}</dd></div>
             <div><dt>Scanned at</dt><dd><time dateTime={report.scannedAt}>{new Date(report.scannedAt).toLocaleString()}</time></dd></div>
             <div><dt>Scan ID</dt><dd className="mono">{report.scanId}</dd></div>
             <div><dt>Evidence file</dt><dd className="mono">data/evidence/{report.scanId}.json</dd></div>
@@ -231,7 +231,7 @@ function ViolationCard({ violation }: { violation: ScanViolation }) {
           <>
             {shown.map((element, index) => (
               <div className="affected-item" key={`${element.html}-${index}`}>
-                <code className="affected-selector">{(element.target ?? []).join(" › ") || "selector unavailable"}</code>
+                <code className="affected-selector">{(element.target ?? []).join(" â€º ") || "selector unavailable"}</code>
                 <pre className="affected-html">{element.html}</pre>
                 {element.failureSummary && <p className="affected-failure">{element.failureSummary}</p>}
               </div>
@@ -250,3 +250,4 @@ function ViolationCard({ violation }: { violation: ScanViolation }) {
     </article>
   );
 }
+
