@@ -1,0 +1,36 @@
+﻿node_modules/
+dist/
+.env
+logs/*
+data/checkpoints/*
+data/evidence/*
+playwright-report/
+test-results/
+
+# Protect all environment files except the safe example
+.env.*
+!.env.example
+
+# Local repair backups and metadata
+.accessibility-guardian/
+
+# Omega runtime state
+data/omega/checkpoints/
+data/omega/workflow-runs.json
+data/omega/workflow-runs.json.tool-journal.json
+
+# Generated scan reports and runtime data
+data/*.json
+data/omega/
+data/evidence/
+
+# Preserve curated demo evidence
+!data/demo-validation.json
+!data/final-accessibility-scan.json
+!data/complete-repair-verification.json
+
+# Private local evidence and runtime backups
+/evidence/
+
+# Keep all local runtime data and recovery artifacts out of Git
+/data/

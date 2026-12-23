@@ -1,0 +1,38 @@
+{
+  "name": "accessibility-guardian-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Autonomous AI accessibility engineering system",
+  "scripts": {
+    "dev": "tsx watch backend/src/index.ts",
+    "dev:frontend": "vite --config vite.config.ts",
+    "build": "tsc && tsc -p frontend/tsconfig.json && vite build",
+    "start": "node dist/backend/src/index.js",
+    "scan": "tsx backend/src/scanner/accessibility-scanner.ts",
+    "autonomous": "tsx backend/src/omega/autonomous-runner.ts",
+    "test": "npm run build && node dist/backend/tests/security.test.js && node dist/backend/tests/scanner.test.js && node dist/backend/tests/mission-restore.test.js && node dist/backend/tests/autonomous-runner.test.js && node dist/backend/tests/repair-engine.test.js",
+    "test:dashboard": "tsc && node dist/backend/tests/dashboard-restore.e2e.js"
+  },
+  "dependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@future-agi/omega-core": "^1.8.3",
+    "@future-agi/omega-memory": "^1.8.3",
+    "@future-agi/omega-sdk": "^1.8.3",
+    "dotenv": "^16.4.7",
+    "fastify": "^5.2.1",
+    "playwright": "^1.57.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "@vitejs/plugin-react": "^4.7.0",
+    "tsx": "^4.19.3",
+    "typescript": "^5.7.3",
+    "vite": "^6.4.6"
+  },
+  "scripts:autonomous": "tsx backend/src/omega/autonomous-runner.ts"
+}

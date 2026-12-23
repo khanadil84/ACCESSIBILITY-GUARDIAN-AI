@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessibility Challenge Lab - Improved</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #ffffff;
+            color: #222222;
+        }
+        .description {
+            color: #333333;
+            background: #ffffff;
+        }
+        .hero-image {
+            width: 200px;
+            height: 100px;
+            background: #dddddd;
+        }
+        label {
+            display: block;
+            margin-top: 12px;
+        }
+        input, button {
+            display: block;
+            padding: 12px;
+            margin-top: 8px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Accessibility Challenge Lab</h1>
+
+        <h2>Welcome to our website</h2>
+
+        <p class="description">
+            This website demonstrates accessible content and controls.
+        </p>
+
+        <img
+            class="hero-image"
+            src="https://placehold.co/200x100"
+            alt="Gray rectangular placeholder illustration"
+        >
+
+        <h2>Contact Us</h2>
+
+        <form>
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name">
+
+            <label for="email">Your email</label>
+            <input id="email" name="email" type="email" autocomplete="email">
+
+            <button type="reset">Reset form</button>
+            <button type="submit">Submit</button>
+        </form>
+    </main>
+</body>
+</html>

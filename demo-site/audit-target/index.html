@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+      Accessibility Guardian AI — deliberate defect fixture.
+      This page intentionally violates WCAG 2.x A/AA rules so the scanner,
+      detective and engineer have genuine findings to process.
+      It is never linked from the repaired demo pages and is not a production site.
+    -->
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #ffffff;
+            color: #222222;
+        }
+        .muted-text {
+            color: #9a9a9a;
+            background: #ffffff;
+        }
+        .notice {
+            color: #b0b0b0;
+            background: #ffffff;
+        }
+        img {
+            width: 220px;
+            height: 110px;
+            background: #dddddd;
+        }
+        button {
+            padding: 10px 16px;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Community Bulletin Board</h1>
+
+    <p class="muted-text">
+        This announcement text is intentionally rendered with insufficient colour contrast.
+    </p>
+
+    <img src="notice-board.png">
+
+    <h2>Stay informed</h2>
+
+    <p class="notice">
+        Secondary notice copy kept at a contrast ratio below the WCAG AA requirement.
+    </p>
+
+    <form>
+        <input type="text" placeholder="Your name">
+        <input type="email" placeholder="Email address">
+        <button type="submit"></button>
+    </form>
+
+    <a href="#details">Read the full notice</a>
+
+    <div id="details">
+        <p>Anchor target used by the nameless link above.</p>
+    </div>
+</body>
+</html>

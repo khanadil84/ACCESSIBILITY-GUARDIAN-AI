@@ -1,0 +1,52 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accessibility Challenge Lab</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            background: #ffffff;
+            color: #222222;
+        }
+        .low-contrast {
+            color: #595959;
+            background: #ffffff;
+        }
+        .hero-image {
+            width: 200px;
+            height: 100px;
+            background: #dddddd;
+        }
+        button {
+            padding: 12px;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Accessibility Challenge Lab</h1>
+
+    <h3>Welcome to our website</h3>
+
+    <p class="low-contrast">
+        This text intentionally has poor color contrast.
+    </p>
+
+    <img class="hero-image" src="https://placehold.co/200x100" alt="Placeholder image used in the accessibility demo" />
+
+    <h2>Contact Us</h2>
+
+    <form>
+        <input type="text" placeholder="Enter your name">
+
+        <input type="email" placeholder="Enter your email">
+
+        <button type="reset">Clear Form</button>
+
+        <button type="submit">Submit</button>
+    </form>
+</body>
+</html>
